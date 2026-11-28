@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary: #6554A4;
+  --color-primary-container: #6554A4;
+  --color-soft-lilac: #C4A9E8;
+  --color-midnight-ink: #28243A;
+  --color-lavender-mist: #F5F3FA;
+
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e1d6ff;
+  --color-primary-fixed: #e7deff;
+  --color-primary-fixed-dim: #ccbeff;
+  --color-on-primary-fixed: #1e045b;
+  --color-inverse-primary: #C4A9E8;
+
+  --color-secondary: #6b538c;
+  --color-secondary-container: #C4A9E8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #604981;
+  --color-secondary-fixed: #eddcff;
+
+  --color-tertiary: #4a455d;
+  --color-tertiary-container: #625d76;
+
+  --color-surface: #F5F3FA;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #ddd7ed;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #F5F3FA;
+  --color-surface-container: #f1ebff;
+  --color-surface-container-high: #ebe5fb;
+  --color-surface-container-highest: #e5dff5;
+
+  --color-on-surface: #28243A;
+  --color-on-surface-variant: #484550;
+  --color-outline: #797582;
+  --color-outline-variant: #cac4d2;
+
+  --color-inverse-surface: #28243A;
+  --color-inverse-on-surface: #F5F3FA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F5F3FA;
+    color: #28243A;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-display {
+    font-family: var(--font-display);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade-up-delay {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+@keyframes scrollCue {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes doodleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes doodleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06) translate3d(-6px, 6px, 0);
+  }
+}
+
+@keyframes sparkleBreath {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+@keyframes portfolioOrbitFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes portfolioRingDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(-10px, 12px, 0) rotate(6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-doodle-float {
+  animation: doodleFloat 8.5s ease-in-out infinite;
+}
+
+.animate-doodle-drift {
+  animation: doodleDrift 11.5s ease-in-out infinite;
+}
+
+.animate-orb-pulse {
+  animation: orbPulse 10s ease-in-out infinite;
+}
+
+.animate-sparkle-soft {
+  animation: sparkleBreath 5s ease-in-out infinite;
+}
+
+.animate-portfolio-float {
+  animation: portfolioOrbitFloat 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-portfolio-ring {
+  animation: portfolioRingDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Visible Dot Grids */
+.bg-dot-lavender {
+  background-image: radial-gradient(rgba(101, 84, 164, 0.24) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.bg-dot-dark-lilac {
+  background-image: radial-gradient(rgba(196, 169, 232, 0.28) 1.4px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+/* Brand Gradient Surfaces & Typography */
+.bg-gradient-midnight-royal {
+  background: linear-gradient(135deg, #28243A 0%, #403263 52%, #6554A4 100%);
+}
+
+.bg-gradient-hero-mesh {
+  background:
+    radial-gradient(circle at 74% 48%, rgba(141, 112, 200, 0.42) 0%, rgba(101, 84, 164, 0.16) 38%, transparent 66%),
+    radial-gradient(circle at 18% 20%, rgba(196, 169, 232, 0.16) 0%, transparent 48%),
+    linear-gradient(135deg, #28243A 0%, #372B54 48%, #544291 100%);
+}
+
+.bg-gradient-contact-mesh {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(196, 169, 232, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 15% 75%, rgba(101, 84, 164, 0.42) 0%, transparent 52%),
+    linear-gradient(140deg, #28243A 0%, #382C57 52%, #6554A4 100%);
+}
+
+.text-gradient-lilac {
+  background: linear-gradient(120deg, #FFFFFF 0%, #E7DEFF 45%, #C4A9E8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-royal {
+  background: linear-gradient(120deg, #28243A 0%, #6554A4 60%, #8D70C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
