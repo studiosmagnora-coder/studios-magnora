@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/studioData';
 import { FAQDecorations } from './StudioDecorations';
+import { AnimatedHeading } from './AnimatedHeading';
 
 interface FAQSectionProps {
   onContactClick: () => void;
@@ -36,14 +37,15 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onContactClick }) => {
                 GOT QUESTIONS?
               </p>
             </div>
-            <h2
+            <AnimatedHeading
+              as="h2"
               id="faq-heading"
               className="font-serif text-4xl sm:text-5xl font-medium text-[#28243A] leading-[1.08]"
-              style={{ textWrap: 'balance' }}
-            >
-              Frequently Asked{' '}
-              <span className="italic text-[#6554A4]">Questions</span>
-            </h2>
+              segments={[
+                { text: 'Frequently Asked' },
+                { text: 'Questions', className: 'italic text-[#6554A4]' },
+              ]}
+            />
             <p className="text-base text-[#28243A]/75 font-normal leading-relaxed max-w-md">
               Everything you need to know about working with Magnora Studios.
             </p>

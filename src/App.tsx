@@ -10,6 +10,7 @@ import { BottomNav } from './components/BottomNav';
 import { Footer } from './components/Footer';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { ArticleModal, ProjectModal } from './components/Modals';
+import { CustomCursor } from './components/CustomCursor';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -108,6 +109,8 @@ export default function App() {
           navigateTo('contact-us');
         }}
       />
+
+      <CustomCursor />
     </div>
   );
 }

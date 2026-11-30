@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { SERVICES } from '../data/studioData';
 import { ContactDecorations } from '../components/StudioDecorations';
+import { AnimatedHeading } from '../components/AnimatedHeading';
 
 interface ContactPageProps {
   preselectedInterest?: string;
@@ -85,16 +86,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C4A9E8]">
               Start a Conversation
             </p>
-            <h1
+            <AnimatedHeading
+              as="h1"
+              immediate
               className="font-serif text-4xl sm:text-5xl font-normal text-white"
-              style={{ textWrap: 'balance' }}
-            >
-              Let&apos;s Build Something{' '}
-              <span className="text-gradient-lilac italic font-semibold">
-                Extraordinary
-              </span>{' '}
-              Together.
-            </h1>
+              segments={[
+                { text: "Let's Build Something" },
+                { text: 'Extraordinary', className: 'text-gradient-lilac italic font-semibold' },
+                { text: 'Together.' },
+              ]}
+            />
             <p className="text-base text-[#F5F3FA]/85 font-light leading-relaxed">
               Share a few details about your business and timeline. Our studio team responds within one business day.
             </p>
@@ -316,9 +317,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#C4A9E8]">
                   Direct Studio Channels
                 </p>
-                <h2 className="font-serif text-2xl font-medium text-white mt-1">
-                  Connect Directly
-                </h2>
+                <AnimatedHeading
+                  as="h2"
+                  className="font-serif text-2xl font-medium text-white mt-1"
+                  segments={[{ text: 'Connect Directly' }]}
+                />
               </div>
 
               <div className="flex flex-col gap-4 text-sm">

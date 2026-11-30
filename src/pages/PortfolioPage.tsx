@@ -11,6 +11,7 @@ import {
   PortfolioGridFloatingShapes,
   PortfolioSectionBackdrop,
 } from '../components/StudioDecorations';
+import { AnimatedHeading } from '../components/AnimatedHeading';
 
 interface PortfolioPageProps {
   onOpenProject: (project: PortfolioProject) => void;
@@ -59,13 +60,15 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   Curated Agency Showcase
                 </p>
               </div>
-              <h1
+              <AnimatedHeading
+                as="h1"
+                immediate
                 className="font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#28243A]"
-                style={{ textWrap: 'balance' }}
-              >
-                Creative Work.{' '}
-                <span className="text-[#6554A4] italic">Real Digital Experiences.</span>
-              </h1>
+                segments={[
+                  { text: 'Creative Work.' },
+                  { text: 'Real Digital Experiences.', className: 'text-gradient-royal italic' },
+                ]}
+              />
               <p className="text-base text-[#28243A]/75 font-normal leading-relaxed">
                 Explore bespoke websites, e-commerce flagships, and service platforms crafted across diverse industries by Magnora Studios.
               </p>
@@ -154,9 +157,14 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6554A4] mb-1">
                 Start A Conversation
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#28243A]">
-                Have a similar project in mind?
-              </h2>
+              <AnimatedHeading
+                as="h2"
+                className="font-serif text-2xl sm:text-3xl font-medium text-[#28243A]"
+                segments={[
+                  { text: 'Have a similar project' },
+                  { text: 'in mind?', className: 'text-gradient-royal italic' },
+                ]}
+              />
               <p className="text-sm text-[#28243A]/75 mt-1">
                 Tell us about your business goals and we&apos;ll share a tailored plan and timeline.
               </p>

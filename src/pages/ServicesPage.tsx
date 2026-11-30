@@ -7,6 +7,7 @@ import {
   ServiceHeadingDoodle,
   ServicesSectionDecorations,
 } from '../components/StudioDecorations';
+import { AnimatedHeading } from '../components/AnimatedHeading';
 
 interface ServicesPageProps {
   selectedServiceId: string;
@@ -36,13 +37,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6554A4]">
             Studio Capabilities
           </p>
-          <h1
+          <AnimatedHeading
+            as="h1"
+            immediate
             className="font-serif text-4xl sm:text-5xl font-normal text-[#28243A]"
-            style={{ textWrap: 'balance' }}
-          >
-            Digital Services Built Around{' '}
-            <span className="text-gradient-royal italic">Measurable Growth.</span>
-          </h1>
+            segments={[
+              { text: 'Digital Services Built Around' },
+              { text: 'Measurable Growth.', className: 'text-gradient-royal italic' },
+            ]}
+          />
           <ServiceHeadingDoodle />
           <p className="text-base text-[#28243A]/75 font-normal max-w-2xl leading-relaxed">
             Select any capability below to inspect deliverables, typical build timelines, and how we tailor the engagement to your business.
@@ -127,9 +130,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#6554a4] tabular-nums">
                     Capability {activeService.index}
                   </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1c1a29]">
-                    {activeService.title}
-                  </h2>
+                  <AnimatedHeading
+                    key={activeService.id}
+                    as="h2"
+                    immediate
+                    className="font-serif text-2xl sm:text-3xl font-semibold text-[#1c1a29]"
+                    segments={[{ text: activeService.title }]}
+                  />
                 </div>
               </div>
               <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#484550] bg-[#f7f1ff] px-3 py-1.5 rounded-lg">

@@ -37,6 +37,7 @@ import {
 } from '../components/StudioDecorations';
 import { Testimonials } from '../components/Testimonials';
 import { FAQSection } from '../components/FAQSection';
+import { AnimatedHeading } from '../components/AnimatedHeading';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -67,17 +68,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
 
-            <h1
+            <AnimatedHeading
+              as="h1"
+              immediate
               className="font-serif text-[2.5rem] leading-[1.08] sm:text-5xl xl:text-[3.75rem] font-medium tracking-[-0.025em] text-white"
-              style={{ textWrap: 'balance' }}
-            >
-              We Turn{' '}
-              <span className="italic text-[#C4A9E8] font-semibold">
-                Bold Ideas
-              </span>{' '}
-              Into{' '}
-              <span className="text-gradient-lilac">Digital Experiences.</span>
-            </h1>
+              segments={[
+                { text: 'We Turn' },
+                { text: 'Bold Ideas', className: 'italic text-[#C4A9E8] font-semibold' },
+                { text: 'Into' },
+                { text: 'Digital Experiences.', className: 'text-gradient-lilac' },
+              ]}
+            />
 
             <p className="text-base sm:text-[17px] text-[#F5F3FA]/85 font-normal leading-[1.7] max-w-lg">
               We design and develop beautiful, high-performing websites that help ambitious businesses build their presence, connect with customers, and grow online.
@@ -184,13 +185,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-[11px] text-[#6554A4] font-semibold uppercase tracking-[0.14em]">
                 What We Do
               </p>
-              <h2
+              <AnimatedHeading
+                as="h2"
                 className="font-serif text-3xl md:text-4xl font-medium text-[#28243A]"
-                style={{ textWrap: 'balance' }}
-              >
-                Everything Your Business Needs to{' '}
-                <span className="text-gradient-royal italic">Grow Online.</span>
-              </h2>
+                segments={[
+                  { text: 'Everything Your Business Needs to' },
+                  { text: 'Grow Online.', className: 'text-gradient-royal italic' },
+                ]}
+              />
               <ServiceHeadingDoodle />
               <p className="text-base text-[#28243A]/75 font-normal leading-relaxed">
                 End-to-end studio capabilities designed to elevate every interaction and convert interest into enduring value.
@@ -275,12 +277,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="text-[11px] text-[#6554A4] font-semibold uppercase tracking-[0.16em]">
                 Selected Work
               </p>
-              <h2
+              <AnimatedHeading
+                as="h2"
                 className="font-serif text-3xl md:text-4xl font-medium text-[#28243A]"
-                style={{ textWrap: 'balance' }}
-              >
-                Creative Work. Real Digital Experiences.
-              </h2>
+                segments={[
+                  { text: 'Creative Work.' },
+                  { text: 'Real Digital Experiences.', className: 'text-gradient-royal italic' },
+                ]}
+              />
               <p className="text-base text-[#28243A]/75 font-normal leading-relaxed">
                 A curated glimpse of bespoke platforms built with strategic insight and uncompromising aesthetic standards.
               </p>
@@ -322,13 +326,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-[11px] text-[#6554A4] font-semibold uppercase tracking-[0.14em]">
               Why Magnora
             </p>
-            <h2
+            <AnimatedHeading
+              as="h2"
               className="font-serif text-3xl md:text-4xl font-medium text-[#28243A]"
-              style={{ textWrap: 'balance' }}
-            >
-              More Than Websites. We Build{' '}
-              <span className="text-gradient-royal italic">Digital Experiences.</span>
-            </h2>
+              segments={[
+                { text: 'More Than Websites. We Build' },
+                { text: 'Digital Experiences.', className: 'text-gradient-royal italic' },
+              ]}
+            />
             <p className="text-base text-[#28243A]/75 font-normal leading-relaxed">
               We bridge architectural discipline with human empathy so every website becomes a formidable business engine.
             </p>
@@ -365,13 +370,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-[11px] text-[#C4A9E8] uppercase tracking-[0.14em] font-semibold">
               Transformative Digital Presence
             </p>
-            <h2
+            <AnimatedHeading
+              as="h2"
               className="font-serif text-3xl md:text-4xl font-medium text-white"
-              style={{ textWrap: 'balance' }}
-            >
-              Your Next Digital Chapter{' '}
-              <span className="text-gradient-lilac italic">Starts Here.</span>
-            </h2>
+              segments={[
+                { text: 'Your Next Digital Chapter' },
+                { text: 'Starts Here.', className: 'text-gradient-lilac italic' },
+              ]}
+            />
             <p className="text-base text-[#F5F3FA]/85 font-light leading-relaxed max-w-xl">
               Let&apos;s turn your vision into a digital experience that makes your business impossible to ignore.
             </p>
@@ -434,12 +440,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-[11px] text-[#6554A4] font-semibold uppercase tracking-[0.14em]">
               Agency Perspective
             </p>
-            <h2
+            <AnimatedHeading
+              as="h2"
               className="font-serif text-3xl md:text-4xl font-medium text-[#28243A]"
-              style={{ textWrap: 'balance' }}
-            >
-              Ideas That Inspire Digital Growth.
-            </h2>
+              segments={[
+                { text: 'Ideas That Inspire' },
+                { text: 'Digital Growth.', className: 'text-gradient-royal italic' },
+              ]}
+            />
             <p className="text-base text-[#28243A]/75 font-normal leading-relaxed">
               Practical insights on design strategy, website engineering, and online growth.
             </p>
@@ -493,13 +501,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <MessageSquare className="w-6 h-6" aria-hidden="true" />
           </div>
           <div className="flex flex-col gap-2 max-w-xl relative z-10">
-            <h2
+            <AnimatedHeading
+              as="h2"
               className="font-serif text-3xl md:text-4xl font-medium text-white"
-              style={{ textWrap: 'balance' }}
-            >
-              Ready to Build Something{' '}
-              <span className="text-gradient-lilac italic">Remarkable?</span>
-            </h2>
+              segments={[
+                { text: 'Ready to Build Something' },
+                { text: 'Remarkable?', className: 'text-gradient-lilac italic' },
+              ]}
+            />
             <p className="text-base text-[#F5F3FA]/85 font-light leading-relaxed">
               Let&apos;s discuss your next website project and bring your ideas to life with tailored creative precision.
             </p>

@@ -12,6 +12,7 @@ import {
   AboutHeroDecorations,
   AboutSectionWaveDecor,
 } from '../components/StudioDecorations';
+import { AnimatedHeading } from '../components/AnimatedHeading';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -28,16 +29,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C4A9E8]">
               About Magnora Studios
             </p>
-            <h1
+            <AnimatedHeading
+              as="h1"
+              immediate
               className="font-serif text-4xl sm:text-5xl font-normal text-white leading-[1.14]"
-              style={{ textWrap: 'balance' }}
-            >
-              Crafted in Hyderabad for{' '}
-              <span className="text-gradient-lilac italic font-semibold">
-                Ambitious Brands
-              </span>{' '}
-              Worldwide.
-            </h1>
+              segments={[
+                { text: 'Crafted in Hyderabad for' },
+                { text: 'Ambitious Brands', className: 'text-gradient-lilac italic font-semibold' },
+                { text: 'Worldwide.' },
+              ]}
+            />
             <p className="text-base md:text-lg text-[#F5F3FA]/85 font-light leading-relaxed max-w-2xl">
               Magnora Studios is an independent digital agency bridging editorial taste with commercial web engineering. We partner closely with founders, hospitality leaders, clinics, academies, and growing retail brands to build websites that inspire immediate confidence.
             </p>
@@ -112,9 +113,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6554A4]">
               Studio Ethos
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-[#28243A] mt-1">
-              Four Pillars Behind Every Launch
-            </h2>
+            <AnimatedHeading
+              as="h2"
+              className="font-serif text-3xl md:text-4xl font-medium text-[#28243A] mt-1"
+              segments={[
+                { text: 'Four Pillars Behind' },
+                { text: 'Every Launch', className: 'text-gradient-royal italic' },
+              ]}
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -147,9 +153,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6554a4]">
               How We Work
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-[#1c1a29] mt-1">
-              From First Conversation to Confident Launch
-            </h2>
+            <AnimatedHeading
+              as="h2"
+              className="font-serif text-3xl md:text-4xl font-medium text-[#1c1a29] mt-1"
+              segments={[
+                { text: 'From First Conversation to' },
+                { text: 'Confident Launch', className: 'text-gradient-royal italic' },
+              ]}
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -180,9 +191,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ccbeff]">
               Industries We Partner With
             </p>
-            <h2 className="font-serif text-3xl font-medium text-white">
-              Tailored Digital Architecture Across Sectors
-            </h2>
+            <AnimatedHeading
+              as="h2"
+              className="font-serif text-3xl font-medium text-white"
+              segments={[
+                { text: 'Tailored Digital Architecture' },
+                { text: 'Across Sectors', className: 'text-gradient-lilac italic' },
+              ]}
+            />
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
               {SECTORS.map((sector) => (
                 <li

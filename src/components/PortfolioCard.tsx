@@ -17,7 +17,8 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({
 }) => {
   return (
     <article
-      className={`group relative z-10 bg-white/95 backdrop-blur-md rounded-2xl overflow-hidden border border-[#C4A9E8]/60 hover:border-[#6554A4]/65 shadow-[0_12px_32px_-14px_rgba(40,36,58,0.14)] hover:shadow-[0_22px_48px_-16px_rgba(101,84,164,0.26)] transition-all duration-300 flex flex-col ${
+      data-cursor-magnetic="portfolio"
+      className={`group relative z-10 bg-white/95 backdrop-blur-md rounded-2xl overflow-hidden border border-[#C4A9E8]/60 hover:border-[#6554A4]/65 shadow-[0_12px_32px_-14px_rgba(40,36,58,0.14)] hover:shadow-[0_22px_48px_-16px_rgba(101,84,164,0.26)] transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform flex flex-col ${
         featuredSpan ? 'lg:col-span-2' : ''
       }`}
     >

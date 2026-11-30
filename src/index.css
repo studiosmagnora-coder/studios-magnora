@@ -248,18 +248,31 @@
     linear-gradient(140deg, #28243A 0%, #382C57 52%, #6554A4 100%);
 }
 
+@keyframes headingGradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 .text-gradient-lilac {
-  background: linear-gradient(120deg, #FFFFFF 0%, #E7DEFF 45%, #C4A9E8 100%);
+  background: linear-gradient(120deg, #FFFFFF 0%, #E7DEFF 35%, #C4A9E8 68%, #FFFFFF 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: headingGradientFlow 7s ease-in-out infinite;
 }
 
 .text-gradient-royal {
-  background: linear-gradient(120deg, #28243A 0%, #6554A4 60%, #8D70C8 100%);
+  background: linear-gradient(120deg, #28243A 0%, #6554A4 42%, #8D70C8 72%, #28243A 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: headingGradientFlow 7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -270,3 +283,190 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Custom Branded Cursor & Interactive Mouse-Following Glow (Desktop Fine Pointer Only) */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [data-cursor-magnetic="portfolio"],
+  html.has-custom-cursor [data-cursor-magnetic="portfolio"] * {
+    cursor: none !important;
+  }
+
+  /* Keep native pointer behaviour for accessibility and form controls */
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor option,
+  html.has-custom-cursor label[for],
+  html.has-custom-cursor [contenteditable="true"],
+  html.has-custom-cursor [data-native-cursor="true"] {
+    cursor: auto !important;
+  }
+
+  html.has-custom-cursor input[type="text"],
+  html.has-custom-cursor input[type="email"],
+  html.has-custom-cursor input[type="tel"],
+  html.has-custom-cursor input[type="search"],
+  html.has-custom-cursor input[type="url"],
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
+  html.has-custom-cursor select,
+  html.has-custom-cursor input[type="checkbox"],
+  html.has-custom-cursor input[type="radio"] {
+    cursor: pointer !important;
+  }
+}
+
+.magnora-cursor-glow {
+  width: 460px;
+  height: 460px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(196, 169, 232, 0.22) 0%,
+    rgba(101, 84, 164, 0.11) 36%,
+    rgba(245, 243, 250, 0.04) 58%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  will-change: transform, opacity;
+  transition: opacity 280ms ease;
+}
+
+.magnora-cursor-orb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #ffffff 0%,
+    #f5f3fa 28%,
+    #c4a9e8 68%,
+    #6554a4 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 0 14px 2px rgba(196, 169, 232, 0.65),
+    0 0 26px 4px rgba(101, 84, 164, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+  will-change: transform, width, height, opacity;
+  transition:
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    opacity 180ms ease;
+}
+
+.magnora-cursor-follower {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(245, 243, 250, 0.18) 0%,
+    rgba(196, 169, 232, 0.12) 65%,
+    rgba(101, 84, 164, 0.04) 100%
+  );
+  border: 1.25px solid rgba(101, 84, 164, 0.42);
+  box-shadow:
+    0 0 22px rgba(196, 169, 232, 0.28),
+    inset 0 0 10px rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(2px);
+  will-change: transform, width, height, opacity;
+  transition:
+    width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    opacity 180ms ease;
+}
+
+/* Hovering Buttons: enlarge orb gently + luminous halo */
+.magnora-cursor-orb[data-state="button"] {
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(
+    circle at 32% 30%,
+    #ffffff 0%,
+    #e7deff 35%,
+    #c4a9e8 72%,
+    #6554a4 100%
+  );
+  box-shadow:
+    0 0 20px 4px rgba(196, 169, 232, 0.78),
+    0 0 36px 6px rgba(101, 84, 164, 0.42);
+}
+
+.magnora-cursor-follower[data-state="button"] {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(196, 169, 232, 0.68);
+  background: radial-gradient(
+    circle,
+    rgba(196, 169, 232, 0.2) 0%,
+    rgba(101, 84, 164, 0.08) 100%
+  );
+}
+
+/* Hovering Links: transition main cursor into a slightly larger crisp ring */
+.magnora-cursor-orb[data-state="link"] {
+  width: 26px;
+  height: 26px;
+  background: rgba(245, 243, 250, 0.14);
+  border: 1.75px solid #6554a4;
+  box-shadow:
+    0 0 0 1px rgba(196, 169, 232, 0.65),
+    0 0 18px rgba(196, 169, 232, 0.55);
+}
+
+.magnora-cursor-follower[data-state="link"] {
+  width: 50px;
+  height: 50px;
+  border-color: rgba(196, 169, 232, 0.7);
+  background: rgba(245, 243, 250, 0.08);
+}
+
+/* Hovering Portfolio Cards: magnetic glass aura */
+.magnora-cursor-orb[data-state="portfolio"] {
+  width: 17px;
+  height: 17px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff 0%,
+    #c4a9e8 55%,
+    #6554a4 100%
+  );
+  box-shadow:
+    0 0 18px 3px rgba(196, 169, 232, 0.72),
+    0 0 32px rgba(101, 84, 164, 0.38);
+}
+
+.magnora-cursor-follower[data-state="portfolio"] {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(101, 84, 164, 0.52);
+  background: radial-gradient(
+    circle,
+    rgba(245, 243, 250, 0.22) 0%,
+    rgba(196, 169, 232, 0.14) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 28px rgba(196, 169, 232, 0.36);
+}
+
+/* Form Controls: fade out custom cursor so native cursor stays clean */
+.magnora-cursor-orb[data-state="native"],
+.magnora-cursor-follower[data-state="native"] {
+  opacity: 0 !important;
+}
+

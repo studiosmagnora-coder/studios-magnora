@@ -9,6 +9,7 @@ import {
   Star,
 } from 'lucide-react';
 import { TESTIMONIALS, Testimonial } from '../data/studioData';
+import { AnimatedHeading } from './AnimatedHeading';
 
 interface TestimonialsProps {
   onStartProject?: () => void;
@@ -116,13 +117,15 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ onStartProject }) =>
             <p className="text-[11px] text-[#6554a4] font-semibold uppercase tracking-[0.14em]">
               Client Stories
             </p>
-            <h2
+            <AnimatedHeading
+              as="h2"
               id="testimonials-heading"
               className="font-serif text-3xl md:text-4xl font-medium text-[#1c1a29]"
-              style={{ textWrap: 'balance' }}
-            >
-              Trusted by Founders &amp; Growing Brands
-            </h2>
+              segments={[
+                { text: 'Trusted by Founders &' },
+                { text: 'Growing Brands', className: 'text-gradient-royal italic' },
+              ]}
+            />
             <p className="text-base text-[#484550] font-light leading-relaxed">
               Verified outcomes from hospitality, education, retail, and B2B partners across India.
             </p>
