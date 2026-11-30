@@ -1,0 +1,21 @@
+{
+  "name": "Magnora Studios",
+  "short_name": "Magnora",
+  "description": "Creative digital agency crafting bespoke websites, UI/UX, and digital experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#28243A",
+  "theme_color": "#6554A4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
